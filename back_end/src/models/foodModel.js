@@ -1,0 +1,17 @@
+import mongoose from "mongoose";
+
+const foodSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  description: { type: String,required: true  },
+  price: { type: Number, required: true },
+  // vendor: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }, // optional
+  
+  image: { type: String,required: true  }, // URL or path
+  category: { type: String,required: true  },
+  homeMakerId: { type: mongoose.Schema.Types.ObjectId, ref: "HomeMaker",required:true },
+
+  
+});
+
+const foodModel = mongoose.models.food || mongoose.model('food', foodSchema);
+export default foodModel;
